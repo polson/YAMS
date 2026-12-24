@@ -270,6 +270,16 @@ fn discovery_deduplicates_parent_and_direct_song_paths() {
 }
 
 #[test]
+fn discovery_accepts_names_outside_the_windows_code_page() {
+    let fixture = Fixture::new();
+    let job = fixture.job("14 BRE∀K DOWN! (GF&DM STYLE)", false);
+    let previews = inspect(&fixture.settings(), vec![job.folder]).unwrap();
+    assert_eq!(previews.len(), 1);
+    assert_eq!(previews[0].status, "ready");
+    assert!(previews[0].folder.ends_with("14 BRE∀K DOWN! (GF&DM STYLE)"));
+}
+
+#[test]
 fn recovery_uses_worker_without_model_flags() {
     let fixture = Fixture::new();
     let jobs = vec![fixture.job("pending", true)];

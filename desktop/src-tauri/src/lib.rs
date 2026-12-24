@@ -94,6 +94,7 @@ impl Settings {
             .env("PYTHONPATH", python_path)
             .args(["-u", "-m", module_name]);
         command.env("PYTHONDONTWRITEBYTECODE", "1");
+        command.env("PYTHONIOENCODING", "utf-8");
         let cache = Path::new(&self.cache);
         command
             .env("XDG_CACHE_HOME", &cache)
